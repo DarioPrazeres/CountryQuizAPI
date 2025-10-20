@@ -2,9 +2,9 @@
 
 namespace CountryQuizAPI.Models
 {
-    public class ModelBase
+    public abstract class ModelBase
     {
-        public DateTime DateRegister { get; set; } = DateTime.Now;
-        public DataSetDateTime DateUpdate { get; set; }
+        public DateTime DateRegister { get; set; } = DateTime.UtcNow;
+        public DateTime DateUpdate { get; set; } = DateTime.UtcNow;
     }
 }

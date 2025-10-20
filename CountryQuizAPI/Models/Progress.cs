@@ -4,7 +4,7 @@
     {
         public int Id { get; set; }
 
-        public int PlayerId { get; set; }
+        public Guid PlayerId { get; set; }
         public Player Player { get; set; }
 
         public int LastQuestionId { get; set; }

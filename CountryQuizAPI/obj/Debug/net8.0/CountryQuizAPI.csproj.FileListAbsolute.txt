@@ -134,3 +134,4 @@ C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI\obj\Debu
 C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI\obj\Debug\net8.0\CountryQuizAPI.pdb
 C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI\obj\Debug\net8.0\CountryQuizAPI.genruntimeconfig.cache
 C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI\obj\Debug\net8.0\ref\CountryQuizAPI.dll
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI\bin\Debug\net8.0\Newtonsoft.Json.dll

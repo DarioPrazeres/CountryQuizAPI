@@ -19,7 +19,7 @@ namespace CountryQuizAPI.Data.Seed
                 Console.WriteLine("Questions already populated.");
                 return;
             }
-            var countries = _context.Countries;
+            var countries = _context.Countries.Include(c => c.Borders).ThenInclude(b => b.Neighbor);
             var categories = _context.Categories;
 
             if (!countries.Any() || !categories.Any())
@@ -59,6 +59,7 @@ namespace CountryQuizAPI.Data.Seed
                     foreach (var capital in capitals.Where(c => !string.IsNullOrWhiteSpace(c)))
                     {
                         var options = countries
+                            .AsEnumerable()
                             .OrderBy(x => random.Next())
                             .Take(3)
                             .Select(x => x.Capital)
@@ -85,6 +86,7 @@ namespace CountryQuizAPI.Data.Seed
                 if (!string.IsNullOrWhiteSpace(country.FlagUrl))
                 {
                     var options = countries
+                        .AsEnumerable()
                         .OrderBy(x => random.Next())
                         .Take(3)
                         .Select(x => x.Name)
@@ -248,6 +250,7 @@ namespace CountryQuizAPI.Data.Seed
                 if (!string.IsNullOrWhiteSpace(country.Subregion))
                 {
                     var subregions = countries
+                        .AsEnumerable()
                         .Where(x => !string.IsNullOrWhiteSpace(x.Subregion))
                         .Select(x => x.Subregion)
                         .Distinct()
@@ -273,10 +276,11 @@ namespace CountryQuizAPI.Data.Seed
                 if (!string.IsNullOrWhiteSpace(country.Territory))
                 {
                     var areas = countries
+                        .AsEnumerable()
                         .Where(x => !string.IsNullOrWhiteSpace(x.Territory))
                         .Select(x => x.Territory)
                         .Distinct()
-                        .Take(5)
+                        .Take(3)
                         .OrderBy(x => random.Next())
                         .ToList();
 
@@ -298,6 +302,7 @@ namespace CountryQuizAPI.Data.Seed
                 if (country.Borders != null && country.Borders.Any())
                 {
                     var borderNames = country.Borders
+                        .AsEnumerable()
                         .Select(b => b.Neighbor.Name)
                         .Where(n => !string.IsNullOrEmpty(n))
                         .ToList();
@@ -306,6 +311,7 @@ namespace CountryQuizAPI.Data.Seed
                     foreach (var borderCountry in borderNames)
                     {
                         var options = countries
+                            .AsEnumerable()
                             .Where(c => c.Id != country.Id && !borderNames.Contains(c.Name))
                             .OrderBy(_ => random.Next())
                             .Take(3)
@@ -328,11 +334,22 @@ namespace CountryQuizAPI.Data.Seed
                 }
 
                 // 10- MAP
+                var optionsMap = await _context.Countries
+                    .Where(x => x.Id != country.Id && !string.IsNullOrEmpty(x.Name))
+                    .OrderBy(x => EF.Functions.Random())  
+                    .Take(3)
+                    .Select(x => x.Name)
+                    .ToListAsync();
+                optionsMap.Add(country.Name);
+                optionsMap = optionsMap
+                    .Distinct()
+                    .OrderBy(_ => random.Next())
+                    .ToList();
                 questions.Add(new Question
                 {
                     Text = $"Identify {country.Name} on the map.",
                     CorrectAnswer = country.Name,
-                    Options = countries.OrderBy(x => random.Next()).Take(4).Select(x => x.Name).ToList(),
+                    Options = optionsMap,
                     CountryId = country.Id,
                     CategoryId = categories.First(c => c.Name == "Map").Id,
                     Difficulty = DifficultyLevel.Medium

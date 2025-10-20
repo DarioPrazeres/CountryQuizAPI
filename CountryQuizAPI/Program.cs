@@ -17,14 +17,13 @@ using(var scope = app.Services.CreateScope())
     var services = scope.ServiceProvider;
     var context = services.GetRequiredService<AppDbContext>();
     await context.Database.MigrateAsync();
+
     var seederCountry = new CountrySeeder(context);
     var seederCategory = new CategorySeeder(context);
     var seederQuestion = new QuestionSeeder(context);
-    await seederCountry.SeedCountriesAsync();
-    await seederCategory.SeedCategoriesAsync();
-    await seederQuestion.SeedQuestionAsync();
+    var seeder = new DataSeeder(context, seederCountry, seederCategory, seederQuestion);
+    await seeder.SeedAllAsync();
 }
-
 
 if (!app.Environment.IsDevelopment())
 {
