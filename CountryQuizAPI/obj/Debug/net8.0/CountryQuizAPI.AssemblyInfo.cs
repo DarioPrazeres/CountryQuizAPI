@@ -11,10 +11,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("7b244740-7cb6-4480-b63a-3a2a43e74c95")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("CountryQuizAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c10d027d91f5bb9d9acc4a589bcfce7f8ee36ab8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+329105d9eb0c2e7756de333b40a5571550f68fb1")]
 [assembly: System.Reflection.AssemblyProductAttribute("CountryQuizAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CountryQuizAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

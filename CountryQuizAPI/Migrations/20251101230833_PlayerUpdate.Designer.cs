@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace CountryQuizAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251020173842_PutRightOptions")]
-    partial class PutRightOptions
+    [Migration("20251101230833_PlayerUpdate")]
+    partial class PlayerUpdate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -148,6 +148,9 @@ namespace CountryQuizAPI.Migrations
                     b.Property<DateTime?>("FinishedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("PlayerId")
                         .HasColumnType("integer");
 
@@ -227,9 +230,29 @@ namespace CountryQuizAPI.Migrations
                     b.Property<DateTime>("DateUpdate")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("LastLifeUpdate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Lives")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("integer");
 
                     b.Property<int>("TotalCorrectAnswers")
                         .HasColumnType("integer");
@@ -239,7 +262,8 @@ namespace CountryQuizAPI.Migrations
 
                     b.Property<string>("UserName")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.HasKey("Id");
 
@@ -282,26 +306,6 @@ namespace CountryQuizAPI.Migrations
                     b.ToTable("PlayerAnswers");
                 });
 
-            modelBuilder.Entity("CountryQuizAPI.Models.Produto", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Nome")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<decimal>("Preco")
-                        .HasColumnType("numeric");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Produtos");
-                });
-
             modelBuilder.Entity("CountryQuizAPI.Models.Progress", b =>
                 {
                     b.Property<int>("Id")
@@ -332,8 +336,7 @@ namespace CountryQuizAPI.Migrations
 
                     b.HasIndex("LastQuestionId");
 
-                    b.HasIndex("PlayerId")
-                        .IsUnique();
+                    b.HasIndex("PlayerId");
 
                     b.ToTable("Progress");
                 });
@@ -369,7 +372,11 @@ namespace CountryQuizAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Text")
+                    b.Property<string>("TextEn")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TextPt")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -451,8 +458,8 @@ namespace CountryQuizAPI.Migrations
                         .IsRequired();
 
                     b.HasOne("CountryQuizAPI.Models.Player", "Player")
-                        .WithOne("Progress")
-                        .HasForeignKey("CountryQuizAPI.Models.Progress", "PlayerId")
+                        .WithMany("Progress")
+                        .HasForeignKey("PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -464,13 +471,13 @@ namespace CountryQuizAPI.Migrations
             modelBuilder.Entity("CountryQuizAPI.Models.Question", b =>
                 {
                     b.HasOne("CountryQuizAPI.Models.Category", "Category")
-                        .WithMany("Questions")
+                        .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("CountryQuizAPI.Models.Country", "Country")
-                        .WithMany("Questions")
+                        .WithMany()
                         .HasForeignKey("CountryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -480,16 +487,9 @@ namespace CountryQuizAPI.Migrations
                     b.Navigation("Country");
                 });
 
-            modelBuilder.Entity("CountryQuizAPI.Models.Category", b =>
-                {
-                    b.Navigation("Questions");
-                });
-
             modelBuilder.Entity("CountryQuizAPI.Models.Country", b =>
                 {
                     b.Navigation("Borders");
-
-                    b.Navigation("Questions");
                 });
 
             modelBuilder.Entity("CountryQuizAPI.Models.GameSession", b =>

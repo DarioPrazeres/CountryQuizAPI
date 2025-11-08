@@ -71,9 +71,12 @@ namespace CountryQuizAPI.Data.Seed
 
                         questions.Add(new Question
                         {
-                            Text = capitals.Count > 1
+                            TextEn = capitals.Count > 1
                                 ? $"What is one of the capitals of {country.Name}?"
                                 : $"What is the capital of {country.Name}?",
+                            TextPt = capitals.Count > 1
+                                ? $"Qual é uma das capitais de {country.Name}?"
+                                : $"Qual é a capital de {country.Name}?",
                             CorrectAnswer = capital,
                             Options = options,
                             CountryId = country.Id,
@@ -97,7 +100,8 @@ namespace CountryQuizAPI.Data.Seed
 
                     questions.Add(new Question
                     {
-                        Text = "Which country does this flag belong to?",
+                        TextEn = "Which country does this flag belong to?",
+                        TextPt = "A que país pertence esta bandeira?",
                         CorrectAnswer = country.Name,
                         Options = options,
                         CountryId = country.Id,
@@ -124,7 +128,8 @@ namespace CountryQuizAPI.Data.Seed
 
                     questions.Add(new Question
                     {
-                        Text = $"Which region is {country.Name} located in?",
+                        TextEn = $"Which region is {country.Name} located in?",
+                        TextPt = $"Em que região se localiza {country.Name}?",
                         CorrectAnswer = country.Region,
                         Options = options.OrderBy(x => random.Next()).ToList(),
                         CountryId = country.Id,
@@ -147,7 +152,8 @@ namespace CountryQuizAPI.Data.Seed
 
                     questions.Add(new Question
                     {
-                        Text = $"What is the population of {country.Name} (approx)?",
+                        TextEn = $"What is the population of {country.Name} (approx)?",
+                        TextPt = $"Qual é a população aproximada de {country.Name}?",
                         CorrectAnswer = country.Population.ToString(),
                         Options = similar,
                         CountryId = country.Id,
@@ -164,7 +170,6 @@ namespace CountryQuizAPI.Data.Seed
                     {
                         foreach (var currency in currencies.Keys)
                         {
-                            // Materializa a lista antes de deserializar
                             var allCurrencies = cointriesList
                                 .Where(x => !string.IsNullOrWhiteSpace(x.Currencies))
                                 .OrderBy(x => random.Next())
@@ -188,9 +193,12 @@ namespace CountryQuizAPI.Data.Seed
 
                             questions.Add(new Question
                             {
-                                Text = currencies.Count > 1
+                                TextEn = currencies.Count > 1
                                     ? $"Which is one of the currencies used in {country.Name}?"
                                     : $"Which currency is used in {country.Name}?",
+                                TextPt = currencies.Count > 1
+                                    ? $"Qual é uma das moedas usadas em {country.Name}?"
+                                    : $"Qual é a moeda usada em {country.Name}?",
                                 CorrectAnswer = currency,
                                 Options = options,
                                 CountryId = country.Id,
@@ -209,7 +217,6 @@ namespace CountryQuizAPI.Data.Seed
                     {
                         foreach (var lang in languages.Values)
                         {
-                            // Materializa a lista antes de deserializar
                             var allLanguages = cointriesList
                                 .Where(x => !string.IsNullOrWhiteSpace(x.Languages))
                                 .OrderBy(x => random.Next())
@@ -233,9 +240,12 @@ namespace CountryQuizAPI.Data.Seed
 
                             questions.Add(new Question
                             {
-                                Text = languages.Count > 1
+                                TextEn = languages.Count > 1
                                     ? $"What is one of the official languages of {country.Name}?"
                                     : $"What is the official language of {country.Name}?",
+                                TextPt = languages.Count > 1
+                                    ? $"Qual é uma das línguas oficiais de {country.Name}?"
+                                    : $"Qual é a língua oficial de {country.Name}?",
                                 CorrectAnswer = lang,
                                 Options = options,
                                 CountryId = country.Id,
@@ -263,7 +273,8 @@ namespace CountryQuizAPI.Data.Seed
 
                     questions.Add(new Question
                     {
-                        Text = $"Which subregion does {country.Name} belong to?",
+                        TextEn = $"Which subregion does {country.Name} belong to?",
+                        TextPt = $"A que sub-região pertence {country.Name}?",
                         CorrectAnswer = country.Subregion!,
                         Options = subregions,
                         CountryId = country.Id,
@@ -289,7 +300,8 @@ namespace CountryQuizAPI.Data.Seed
 
                     questions.Add(new Question
                     {
-                        Text = $"How big is {country.Name} in terms of land area?",
+                        TextEn = $"How big is {country.Name} in terms of land area?",
+                        TextPt = $"Qual é a dimensão territorial de {country.Name}?",
                         CorrectAnswer = country.Territory,
                         Options = areas,
                         CountryId = country.Id,
@@ -307,7 +319,6 @@ namespace CountryQuizAPI.Data.Seed
                         .Where(n => !string.IsNullOrEmpty(n))
                         .ToList();
 
-                    // Cria uma pergunta para cada fronteira
                     foreach (var borderCountry in borderNames)
                     {
                         var options = countries
@@ -323,7 +334,8 @@ namespace CountryQuizAPI.Data.Seed
 
                         questions.Add(new Question
                         {
-                            Text = $"Which of these countries shares a border with {country.Name}?",
+                            TextEn = $"Which of these countries shares a border with {country.Name}?",
+                            TextPt = $"Qual destes países faz fronteira com {country.Name}?",
                             CorrectAnswer = borderCountry,
                             Options = options,
                             CountryId = country.Id,
@@ -347,7 +359,8 @@ namespace CountryQuizAPI.Data.Seed
                     .ToList();
                 questions.Add(new Question
                 {
-                    Text = $"Identify {country.Name} on the map.",
+                    TextEn = $"Which country does the highlighted territory on this map belong to?",
+                    TextPt = $"A que país pertence o território destacado neste mapa?",
                     CorrectAnswer = country.Name,
                     Options = optionsMap,
                     CountryId = country.Id,

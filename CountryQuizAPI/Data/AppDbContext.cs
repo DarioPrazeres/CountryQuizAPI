@@ -8,7 +8,6 @@ namespace CountryQuizAPI.Data
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) {}
 
-        public DbSet<Produto> Produtos { get; set; }
         public DbSet<Country> Countries { get; set; }
         public DbSet<CountryBorder> CountryBorders { get; set; }
         public DbSet<Question> Questions { get; set; }
@@ -16,7 +15,7 @@ namespace CountryQuizAPI.Data
         public DbSet<Player> Players { get; set; }
         public DbSet<GameSession> GameSessions { get; set; }
         public DbSet<PlayerAnswer> PlayerAnswers { get; set; }
-        public DbSet<Leaderboard> Leaderboards { get; set; }
+        public DbSet<Leaderboard> Leaderboards { get; set; } 
         public DbSet<Progress> Progress { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -66,7 +65,5 @@ namespace CountryQuizAPI.Data
 
             return await base.SaveChangesAsync(cancellationToken);
         }
-
-
     }
 }

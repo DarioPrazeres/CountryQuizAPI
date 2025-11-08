@@ -3,7 +3,8 @@
     public class Question:ModelBase
     {
         public int Id { get; set; } 
-        public string Text { get; set; }
+        public string TextEn { get; set; }
+        public string TextPt { get; set; }
         public string CorrectAnswer { get; set; }
         public List<string> Options { get; set; }
 

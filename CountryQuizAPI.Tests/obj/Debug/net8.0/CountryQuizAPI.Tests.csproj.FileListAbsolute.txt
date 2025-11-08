@@ -126,3 +126,4 @@ C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI.Tests\ob
 C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI.Tests\obj\Debug\net8.0\CountryQuizAPI.Tests.pdb
 C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI.Tests\obj\Debug\net8.0\CountryQuizAPI.Tests.genruntimeconfig.cache
 C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI.Tests\obj\Debug\net8.0\ref\CountryQuizAPI.Tests.dll
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuizAPI.Tests\bin\Debug\net8.0\BCrypt.Net-Next.dll

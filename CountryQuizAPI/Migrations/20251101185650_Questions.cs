@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace CountryQuizAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class PutRightOptions : Migration
+    public partial class Questions : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -59,9 +59,14 @@ namespace CountryQuizAPI.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    UserName = table.Column<string>(type: "text", nullable: false),
+                    UserName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     Name = table.Column<string>(type: "text", nullable: false),
+                    PasswordHash = table.Column<string>(type: "text", nullable: false),
                     AvatarUrl = table.Column<string>(type: "text", nullable: true),
+                    Lives = table.Column<int>(type: "integer", nullable: false),
+                    Score = table.Column<int>(type: "integer", nullable: false),
+                    Level = table.Column<int>(type: "integer", nullable: false),
+                    LastLifeUpdate = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     TotalGames = table.Column<int>(type: "integer", nullable: false),
                     TotalCorrectAnswers = table.Column<int>(type: "integer", nullable: false),
                     AccuracyRate = table.Column<double>(type: "double precision", nullable: false),
@@ -71,20 +76,6 @@ namespace CountryQuizAPI.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Players", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Produtos",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Nome = table.Column<string>(type: "text", nullable: false),
-                    Preco = table.Column<decimal>(type: "numeric", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Produtos", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -117,7 +108,8 @@ namespace CountryQuizAPI.Migrations
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Text = table.Column<string>(type: "text", nullable: false),
+                    TextEn = table.Column<string>(type: "text", nullable: false),
+                    TextPt = table.Column<string>(type: "text", nullable: false),
                     CorrectAnswer = table.Column<string>(type: "text", nullable: false),
                     Options = table.Column<string>(type: "text", nullable: false),
                     CountryId = table.Column<int>(type: "integer", nullable: false),
@@ -156,6 +148,7 @@ namespace CountryQuizAPI.Migrations
                     Score = table.Column<int>(type: "integer", nullable: false),
                     TotalQuestions = table.Column<int>(type: "integer", nullable: false),
                     CorrectAnswers = table.Column<int>(type: "integer", nullable: false),
+                    IsActive = table.Column<bool>(type: "boolean", nullable: false),
                     DateRegister = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     DateUpdate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
@@ -289,8 +282,7 @@ namespace CountryQuizAPI.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_Progress_PlayerId",
                 table: "Progress",
-                column: "PlayerId",
-                unique: true);
+                column: "PlayerId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Questions_CategoryId",
@@ -314,9 +306,6 @@ namespace CountryQuizAPI.Migrations
 
             migrationBuilder.DropTable(
                 name: "PlayerAnswers");
-
-            migrationBuilder.DropTable(
-                name: "Produtos");
 
             migrationBuilder.DropTable(
                 name: "Progress");

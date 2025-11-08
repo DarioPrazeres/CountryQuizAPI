@@ -1,2 +1,5 @@
 .vs/CountryQuizAPI/FileContentIndex/154c16dc-887f-4311-9f9d-6c641859c73d.vsidx
 /.vs
+/CountryQuizAPI/bin
+/CountryQuizAPI/bin/Debug
+/CountryQuizAPI/bin/Debug/net8.0

@@ -1,4 +1,5 @@
 ﻿using CountryQuizAPI.Data;
+using CountryQuizAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CountryQuizAPI.Controllers
@@ -34,5 +35,27 @@ namespace CountryQuizAPI.Controllers
                 return NotFound(new { message = $"Country with Name {name} not found" });
             return Ok(country);
         }
+        [HttpPost]
+        public IActionResult Post(Country country) 
+        {
+            _context.Countries.Add(country);
+            _context.SaveChanges();
+            return Ok(country);
+        }
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, [FromBody] Country updatedCountry)
+        {
+            var existingCountry = _context.Countries.Find(id);
+            if (existingCountry == null)
+                return NotFound(new { message = $"Country with ID {id} not found" });
+
+            _context.Entry(existingCountry).CurrentValues.SetValues(updatedCountry);
+            existingCountry.DateUpdate = DateTime.UtcNow;
+
+            _context.SaveChanges();
+
+            return Ok(new { message = "Country updated successfully", data = existingCountry });
+        }
+
     }
 }
