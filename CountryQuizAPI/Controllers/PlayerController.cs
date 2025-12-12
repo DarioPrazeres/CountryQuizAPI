@@ -66,5 +66,33 @@ namespace CountryQuizAPI.Controllers
             };
             return Ok(playerResponse);
         }
+        
+        [HttpPut("{id}")]
+        public IActionResult Update(int id, [FromBody] Player updatePlayer)
+        {
+            var existingPlayer = _context.Players.Find(id);
+            if (existingPlayer == null)
+                return NotFound(new { message = $"Player with ID {id} not found" });
+            _context.Players.Entry(existingPlayer).CurrentValues.SetValues(updatePlayer);
+            existingPlayer.DateUpdate = DateTime.UtcNow;
+            _context.SaveChanges();
+            return Ok(new { message = "Player updated successfully", data = existingPlayer });
+        }
+        [HttpGet("{id}/status")] 
+        public IActionResult GetStatus(int id)
+        {
+            var player = _context.Players.Find(id);
+            //var sessions = _context.GameAnswers.Where(x => x. == id);
+
+
+            return Ok(new
+            {
+                userId = player.Id,
+                lives = player.Lives,
+                level = player.Level,
+                score = player.Score,
+                nextLifeRechargeAt = player.LastLifeUpdate,
+            });
+        }
     }
 }

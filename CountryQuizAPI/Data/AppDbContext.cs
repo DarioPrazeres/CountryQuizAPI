@@ -14,7 +14,7 @@ namespace CountryQuizAPI.Data
         public DbSet<Category> Categories { get; set; }
         public DbSet<Player> Players { get; set; }
         public DbSet<GameSession> GameSessions { get; set; }
-        public DbSet<PlayerAnswer> PlayerAnswers { get; set; }
+        public DbSet<GameAnswer> GameAnswers { get; set; }
         public DbSet<Leaderboard> Leaderboards { get; set; } 
         public DbSet<Progress> Progress { get; set; }
 

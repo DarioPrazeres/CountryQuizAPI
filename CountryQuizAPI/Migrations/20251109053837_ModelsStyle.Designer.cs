@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace CountryQuizAPI.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251101230833_PlayerUpdate")]
-    partial class PlayerUpdate
+    [Migration("20251109053837_ModelsStyle")]
+    partial class ModelsStyle
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -151,10 +151,7 @@ namespace CountryQuizAPI.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("PlayerId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid>("PlayerId1")
+                    b.Property<Guid>("PlayerId")
                         .HasColumnType("uuid");
 
                     b.Property<int>("Score")
@@ -166,9 +163,12 @@ namespace CountryQuizAPI.Migrations
                     b.Property<int>("TotalQuestions")
                         .HasColumnType("integer");
 
+                    b.Property<int>("WrongAnswers")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("PlayerId1");
+                    b.HasIndex("PlayerId");
 
                     b.ToTable("GameSessions");
                 });
@@ -412,7 +412,7 @@ namespace CountryQuizAPI.Migrations
                 {
                     b.HasOne("CountryQuizAPI.Models.Player", "Player")
                         .WithMany("GameSessions")
-                        .HasForeignKey("PlayerId1")
+                        .HasForeignKey("PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

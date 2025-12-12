@@ -55,6 +55,18 @@ namespace CountryQuizAPI.Controllers
             return Ok(session);
         }
 
+        [HttpPut("{id}/update")]
+        public IActionResult Update(int id, [FromBody] GameSession session)
+        {
+            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var existingSession = _context.GameSessions.FirstOrDefault(s => s.Id == id && s.PlayerId == userId);
+
+            existingSession.DateUpdate = DateTime.UtcNow;
+            _context.SaveChanges();
+
+            return Ok();
+        }
+
         [HttpGet("{id}/end")]
         public IActionResult StopGame(int id)
         {

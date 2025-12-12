@@ -29,15 +29,14 @@ namespace CountryQuizAPI.Controllers
         [HttpGet("random")]
         public IActionResult GetBy([FromQuery] string? category = null, [FromQuery] int count = 5)
         {
+            //colocar a verificacao de não duplicar 
             var query = _context.Questions
             .Include(q => q.Country)
             .Include(q => q.Category)
             .AsQueryable();
 
             if (!string.IsNullOrEmpty(category))
-            {
                 query = query.Where(q => q.Category.Name == category);
-            }
 
             var randomQuestions = query
                 .OrderBy(q => Guid.NewGuid())
@@ -45,9 +44,7 @@ namespace CountryQuizAPI.Controllers
                 .ToList();
 
             if (!randomQuestions.Any())
-            {
                 return NotFound(new { message = "No questions found for the given criteria" });
-            }
 
             return Ok(randomQuestions);
         }
@@ -57,7 +54,7 @@ namespace CountryQuizAPI.Controllers
             _context.Questions.Add(question);
             _context.SaveChanges();
             return Ok();
-        }
+        }   
         [HttpPut("{id}")]
         public IActionResult Update(int id, [FromBody] Question updatedQuestion)
         {

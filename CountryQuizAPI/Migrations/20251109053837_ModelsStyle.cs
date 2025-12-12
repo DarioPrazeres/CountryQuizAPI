@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace CountryQuizAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class Questions : Migration
+    public partial class ModelsStyle : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -61,7 +61,8 @@ namespace CountryQuizAPI.Migrations
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     UserName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     Name = table.Column<string>(type: "text", nullable: false),
-                    PasswordHash = table.Column<string>(type: "text", nullable: false),
+                    Email = table.Column<string>(type: "text", nullable: false),
+                    Password = table.Column<string>(type: "text", nullable: false),
                     AvatarUrl = table.Column<string>(type: "text", nullable: true),
                     Lives = table.Column<int>(type: "integer", nullable: false),
                     Score = table.Column<int>(type: "integer", nullable: false),
@@ -141,13 +142,13 @@ namespace CountryQuizAPI.Migrations
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    PlayerId = table.Column<int>(type: "integer", nullable: false),
-                    PlayerId1 = table.Column<Guid>(type: "uuid", nullable: false),
+                    PlayerId = table.Column<Guid>(type: "uuid", nullable: false),
                     StartedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     FinishedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     Score = table.Column<int>(type: "integer", nullable: false),
                     TotalQuestions = table.Column<int>(type: "integer", nullable: false),
                     CorrectAnswers = table.Column<int>(type: "integer", nullable: false),
+                    WrongAnswers = table.Column<int>(type: "integer", nullable: false),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
                     DateRegister = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     DateUpdate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
@@ -156,8 +157,8 @@ namespace CountryQuizAPI.Migrations
                 {
                     table.PrimaryKey("PK_GameSessions", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_GameSessions_Players_PlayerId1",
-                        column: x => x.PlayerId1,
+                        name: "FK_GameSessions_Players_PlayerId",
+                        column: x => x.PlayerId,
                         principalTable: "Players",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -255,9 +256,9 @@ namespace CountryQuizAPI.Migrations
                 column: "NeighborId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_GameSessions_PlayerId1",
+                name: "IX_GameSessions_PlayerId",
                 table: "GameSessions",
-                column: "PlayerId1");
+                column: "PlayerId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Leaderboards_PlayerId1",

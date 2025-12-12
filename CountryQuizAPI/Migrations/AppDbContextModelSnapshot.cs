@@ -148,10 +148,7 @@ namespace CountryQuizAPI.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<int>("PlayerId")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid>("PlayerId1")
+                    b.Property<Guid>("PlayerId")
                         .HasColumnType("uuid");
 
                     b.Property<int>("Score")
@@ -163,9 +160,12 @@ namespace CountryQuizAPI.Migrations
                     b.Property<int>("TotalQuestions")
                         .HasColumnType("integer");
 
+                    b.Property<int>("WrongAnswers")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("PlayerId1");
+                    b.HasIndex("PlayerId");
 
                     b.ToTable("GameSessions");
                 });
@@ -409,7 +409,7 @@ namespace CountryQuizAPI.Migrations
                 {
                     b.HasOne("CountryQuizAPI.Models.Player", "Player")
                         .WithMany("GameSessions")
-                        .HasForeignKey("PlayerId1")
+                        .HasForeignKey("PlayerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
