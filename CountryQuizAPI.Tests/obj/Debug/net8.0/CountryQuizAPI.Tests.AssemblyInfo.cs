@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CountryQuizAPI.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cd3adcfdcb71384d3d9afc22f61fd594804e7138")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c95d6d3895c2efce3535d5ef25da72859db65f8")]
 [assembly: System.Reflection.AssemblyProductAttribute("CountryQuizAPI.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CountryQuizAPI.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -13,12 +13,14 @@ namespace CountryQuizAPI.Controllers
         {
             _context = context;
         }
+        
         [HttpGet]
         public IActionResult GetAll()
         {
             var countries = _context.Countries.ToList();
             return Ok(countries);
         }
+        
         [HttpGet("{id}")]
         public IActionResult GetId(int id)
         {
@@ -27,6 +29,7 @@ namespace CountryQuizAPI.Controllers
                 return NotFound(new { message = $"Country with ID {id} not found" });
             return Ok(country);
         }
+        
         [HttpGet("search")]
         public IActionResult GetBy([FromQuery]string name)
         {
@@ -35,6 +38,7 @@ namespace CountryQuizAPI.Controllers
                 return NotFound(new { message = $"Country with Name {name} not found" });
             return Ok(country);
         }
+        
         [HttpPost]
         public IActionResult Post(Country country) 
         {
@@ -42,6 +46,7 @@ namespace CountryQuizAPI.Controllers
             _context.SaveChanges();
             return Ok(country);
         }
+        
         [HttpPut("{id}")]
         public IActionResult Update(int id, [FromBody] Country updatedCountry)
         {

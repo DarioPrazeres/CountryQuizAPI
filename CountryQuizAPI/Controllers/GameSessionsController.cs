@@ -16,6 +16,7 @@ namespace CountryQuizAPI.Controllers
         {
             _context = context;
         }
+        
         [HttpPost("start")]
         public IActionResult StartGameSession()
         {

@@ -29,6 +29,8 @@ namespace CountryQuizAPI.Models
         public int TotalCorrectAnswers { get; set; } = 0;
         public double AccuracyRate { get; set; } = 0;
 
+        public string? PasswordResetToken { get; set; }
+        public DateTime? PasswordResetTokenExpiry { get; set; }
         public ICollection<GameSession> GameSessions { get; set; } = new List<GameSession>();
         public ICollection<Progress> Progress { get; set; } = new List<Progress>();
     }

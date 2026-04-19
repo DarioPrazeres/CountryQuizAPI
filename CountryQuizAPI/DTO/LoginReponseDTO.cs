@@ -1,6 +1,6 @@
 ﻿namespace CountryQuizAPI.DTO
 {
-    public class LoginReponseDTO
+    public class LoginResponseDTO
     {
         public string Token { get; set; }
         public Guid Id { get; set; }

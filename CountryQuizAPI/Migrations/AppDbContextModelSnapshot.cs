@@ -125,6 +125,45 @@ namespace CountryQuizAPI.Migrations
                     b.ToTable("CountryBorders");
                 });
 
+            modelBuilder.Entity("CountryQuizAPI.Models.GameAnswer", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AnsweredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("DateRegister")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("DateUpdate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("GameSessionId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsCorrect")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("QuestionId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("SelectedAnswer")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameSessionId");
+
+                    b.HasIndex("QuestionId");
+
+                    b.ToTable("GameAnswers");
+                });
+
             modelBuilder.Entity("CountryQuizAPI.Models.GameSession", b =>
                 {
                     b.Property<int>("Id")
@@ -248,6 +287,12 @@ namespace CountryQuizAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("PasswordResetToken")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("PasswordResetTokenExpiry")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int>("Score")
                         .HasColumnType("integer");
 
@@ -265,42 +310,6 @@ namespace CountryQuizAPI.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Players");
-                });
-
-            modelBuilder.Entity("CountryQuizAPI.Models.PlayerAnswer", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("DateRegister")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime>("DateUpdate")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("GameSessionId")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsCorrect")
-                        .HasColumnType("boolean");
-
-                    b.Property<int>("QuestionId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("SelectedAnswer")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("GameSessionId");
-
-                    b.HasIndex("QuestionId");
-
-                    b.ToTable("PlayerAnswers");
                 });
 
             modelBuilder.Entity("CountryQuizAPI.Models.Progress", b =>
@@ -405,6 +414,25 @@ namespace CountryQuizAPI.Migrations
                     b.Navigation("Neighbor");
                 });
 
+            modelBuilder.Entity("CountryQuizAPI.Models.GameAnswer", b =>
+                {
+                    b.HasOne("CountryQuizAPI.Models.GameSession", "GameSession")
+                        .WithMany("Answers")
+                        .HasForeignKey("GameSessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CountryQuizAPI.Models.Question", "Question")
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("GameSession");
+
+                    b.Navigation("Question");
+                });
+
             modelBuilder.Entity("CountryQuizAPI.Models.GameSession", b =>
                 {
                     b.HasOne("CountryQuizAPI.Models.Player", "Player")
@@ -425,25 +453,6 @@ namespace CountryQuizAPI.Migrations
                         .IsRequired();
 
                     b.Navigation("Player");
-                });
-
-            modelBuilder.Entity("CountryQuizAPI.Models.PlayerAnswer", b =>
-                {
-                    b.HasOne("CountryQuizAPI.Models.GameSession", "GameSession")
-                        .WithMany("Answers")
-                        .HasForeignKey("GameSessionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("CountryQuizAPI.Models.Question", "Question")
-                        .WithMany("PlayerAnswers")
-                        .HasForeignKey("QuestionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("GameSession");
-
-                    b.Navigation("Question");
                 });
 
             modelBuilder.Entity("CountryQuizAPI.Models.Progress", b =>
@@ -499,11 +508,6 @@ namespace CountryQuizAPI.Migrations
                     b.Navigation("GameSessions");
 
                     b.Navigation("Progress");
-                });
-
-            modelBuilder.Entity("CountryQuizAPI.Models.Question", b =>
-                {
-                    b.Navigation("PlayerAnswers");
                 });
 #pragma warning restore 612, 618
         }

@@ -2,11 +2,11 @@
 
 namespace CountryQuizAPI.Controllers
 {
-    public class ProgressController : Controller
+    public class ProgressController : ControllerBase
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
+        //public IActionResult Index()
+        //{
+        //    return View();
+        //}
     }
 }

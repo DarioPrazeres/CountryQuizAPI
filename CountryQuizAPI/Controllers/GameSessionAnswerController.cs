@@ -10,14 +10,16 @@ namespace CountryQuizAPI.Controllers
     public class GameSessionAnswerController : ControllerBase
     {
         private readonly AppDbContext _context;
+        
         public GameSessionAnswerController(AppDbContext context)
         {
             _context = context;
         }
-        public IActionResult Index()
-        {
-            return Ok();
-        }
+        
+        //public IActionResult Index()
+        //{
+        //    return Ok();
+        //}
 
         [HttpPost("{idSession}/answers")]
         public  IActionResult VerifyAnswer(int idSession, [FromBody] GameAnswer answers)

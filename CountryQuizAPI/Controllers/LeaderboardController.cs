@@ -2,11 +2,11 @@
 
 namespace CountryQuizAPI.Controllers
 {
-    public class LeaderboardController : Controller
+    public class LeaderboardController : ControllerBase
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
+        //public IActionResult Index()
+        //{
+        //    return View();
+        //}
     }
 }

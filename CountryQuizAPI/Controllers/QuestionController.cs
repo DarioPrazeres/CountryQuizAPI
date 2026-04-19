@@ -26,6 +26,7 @@ namespace CountryQuizAPI.Controllers
                 return NotFound(new { message = $"Question with ID {id} not found" });
             return Ok(question);
         }
+        
         [HttpGet("random")]
         public IActionResult GetBy([FromQuery] string? category = null, [FromQuery] int count = 5)
         {
@@ -48,6 +49,7 @@ namespace CountryQuizAPI.Controllers
 
             return Ok(randomQuestions);
         }
+        
         [HttpPost]
         public IActionResult Create(Question question)
         {
@@ -55,6 +57,7 @@ namespace CountryQuizAPI.Controllers
             _context.SaveChanges();
             return Ok();
         }   
+        
         [HttpPut("{id}")]
         public IActionResult Update(int id, [FromBody] Question updatedQuestion)
         {
