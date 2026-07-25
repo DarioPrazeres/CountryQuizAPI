@@ -1,26 +1,63 @@
-using CountryQuizAPI.Data;
-using CountryQuizAPI.Data.Seed;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using CountryQuizAPI.Service;
+using CountryQuiz.Infrastructure.Data;
+using CountryQuiz.Application.Interfaces;
+using CountryQuiz.Infrastructure.Authentication;
+using CountryQuiz.Application.Services;
+using CountryQuiz.Infrastructure.Data.Seed;
+using CountryQuiz.Domain.Interfaces;
+using CountryQuiz.Infrastructure.Services;
+using CountryQuiz.Infrastructure.Service;
+using CountryQuiz.Infrastructure.Email;
+using CountryQuiz.Infrastructure.Repositories;
+using CountryQuiz.Infrastructure.ExternalServices;
+using CountryQuiz.Application.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseDefaultServiceProvider((context, options) =>
+{
+    options.ValidateOnBuild = true;
+    options.ValidateScopes = true; 
+});
 
 // 1. Configuração de Banco de Dados e Serviços
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddScoped<JwtService>();
-builder.Services.AddScoped<OAuthService>();
-builder.Services.AddScoped<EmailService>();
+builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<IGameSessionAnswerService, GameSessionAnswerService>();
+builder.Services.AddScoped<ICountryService, CountryService>();
+builder.Services.AddScoped<IGameSessionsService, GameSessionsService>();
+builder.Services.AddScoped<IPlayerService, PlayerService>();
+builder.Services.AddScoped<IQuestionService, QuestionService>();
+
+builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
+builder.Services.AddScoped<IPlayerRepository, PlayerRepository>();
+builder.Services.AddScoped<IGameSessionsRepository, GameSessionsRepository>();
+builder.Services.AddScoped<ICountryRepository, CountryRepository>();
+
+
+builder.Services.AddHttpClient<IMicrosoftGraphClient, MicrosoftGraphClient>(client =>
+{
+    client.BaseAddress = new Uri("https://graph.microsoft.com/v1.0/");
+});
+
+builder.Services.AddScoped<IOAuthProvider, GoogleOAuthProvider>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IOAuthProvider, MicrosoftOAuthProvider>();
+builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
+builder.Services.AddSingleton<IClock, SystemClock>();
+builder.Services.AddScoped<OAuthValidationService>();
+builder.Services.AddScoped<PasswordResetService>();
 
 builder.Services.AddControllers(); // Para APIs puras
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHttpClient();
-
+builder.Services.Configure<FrontendOptions>(builder.Configuration.GetSection("Frontend"));
 // 2. Configuração de CORS
 var urlFrontEnd = builder.Configuration["Urls:Frontend"];
 builder.Services.AddCors(options =>
@@ -74,18 +111,18 @@ builder.Services.AddAuthentication(options =>
 var app = builder.Build();
 
 // 4. Execução de Migrations e Seed (Opcional: mover para fora do Program se crescer)
-using (var scope = app.Services.CreateScope())
-{
-    var services = scope.ServiceProvider;
-    var context = services.GetRequiredService<AppDbContext>();
-    await context.Database.MigrateAsync();
+//using (var scope = app.Services.CreateScope())
+//{
+//    var services = scope.ServiceProvider;
+//    var context = services.GetRequiredService<AppDbContext>();
+//    await context.Database.MigrateAsync();
 
-    var seederCountry = new CountrySeeder(context);
-    var seederCategory = new CategorySeeder(context);
-    var seederQuestion = new QuestionSeeder(context);
-    var seeder = new DataSeeder(context, seederCountry, seederCategory, seederQuestion);
-    await seeder.SeedAllAsync();
-}
+//    var seederCountry = new CountrySeeder(context);
+//    var seederCategory = new CategorySeeder(context);
+//    var seederQuestion = new QuestionSeeder(context);
+//    var seeder = new DataSeeder(context, seederCountry, seederCategory, seederQuestion);
+//    await seeder.SeedAllAsync();
+//}
 
 // 5. Configuração do Pipeline de Requisição (ORDEM CRÍTICA)
 if (app.Environment.IsDevelopment())

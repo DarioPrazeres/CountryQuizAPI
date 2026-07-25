@@ -1,8 +1,8 @@
 {
   "Version": 1,
-  "Hash": "dIJaCip4hSyHwKaHFQg66aVkuXCjUvQn+FIQ5/u3GCw=",
-  "Source": "CountryQuizAPI",
-  "BasePath": "_content/CountryQuizAPI",
+  "Hash": "/oc5zQfapjlHTq0JLZbQkzTgh3MI4eDWLkyzONvxkq0=",
+  "Source": "CountryQuiz.API",
+  "BasePath": "_content/CountryQuiz.API",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],

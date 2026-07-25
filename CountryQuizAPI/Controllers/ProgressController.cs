@@ -1,12 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace CountryQuizAPI.Controllers
+namespace CountryQuiz.API.Controllers
 {
     public class ProgressController : ControllerBase
     {
-        //public IActionResult Index()
-        //{
-        //    return View();
-        //}
+
     }
 }

@@ -2,9 +2,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.2.0
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CountryQuizAPI", "CountryQuizAPI\CountryQuizAPI.csproj", "{7CD4A904-1776-EA7F-61B5-5563FE6D3127}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CountryQuiz.API", "CountryQuizAPI\CountryQuiz.API.csproj", "{7CD4A904-1776-EA7F-61B5-5563FE6D3127}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CountryQuizAPI.Tests", "CountryQuizAPI.Tests\CountryQuizAPI.Tests.csproj", "{AAC2BB3D-F0C6-1A31-2D1E-65A79517C709}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CountryQuizAPI.Tests", "CountryQuizAPI.Tests\CountryQuizAPI.Tests.csproj", "{AAC2BB3D-F0C6-1A31-2D1E-65A79517C709}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CountryQuiz.Application", "CountryQuiz.Application\CountryQuiz.Application.csproj", "{D8C74A7A-7373-46C0-AA1E-0ACCD9E95CA7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CountryQuiz.Domain", "CountryQuiz.Domain\CountryQuiz.Domain.csproj", "{BC9B5FBF-60F2-434F-9460-597DE98CAB09}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CountryQuiz.Infrastructure", "CountryQuiz.Infrastructure\CountryQuiz.Infrastructure.csproj", "{53EE512C-2264-4599-B976-1B2D8AE40BEF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,6 +26,18 @@ Global
 		{AAC2BB3D-F0C6-1A31-2D1E-65A79517C709}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AAC2BB3D-F0C6-1A31-2D1E-65A79517C709}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AAC2BB3D-F0C6-1A31-2D1E-65A79517C709}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8C74A7A-7373-46C0-AA1E-0ACCD9E95CA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8C74A7A-7373-46C0-AA1E-0ACCD9E95CA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8C74A7A-7373-46C0-AA1E-0ACCD9E95CA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8C74A7A-7373-46C0-AA1E-0ACCD9E95CA7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC9B5FBF-60F2-434F-9460-597DE98CAB09}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC9B5FBF-60F2-434F-9460-597DE98CAB09}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC9B5FBF-60F2-434F-9460-597DE98CAB09}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC9B5FBF-60F2-434F-9460-597DE98CAB09}.Release|Any CPU.Build.0 = Release|Any CPU
+		{53EE512C-2264-4599-B976-1B2D8AE40BEF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{53EE512C-2264-4599-B976-1B2D8AE40BEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{53EE512C-2264-4599-B976-1B2D8AE40BEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{53EE512C-2264-4599-B976-1B2D8AE40BEF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

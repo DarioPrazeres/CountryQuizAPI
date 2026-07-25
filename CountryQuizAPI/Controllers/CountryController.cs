@@ -1,66 +1,47 @@
-﻿using CountryQuizAPI.Data;
+﻿using CountryQuiz.Application.DTO;
+using CountryQuiz.Application.Interfaces;
 using CountryQuizAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace CountryQuizAPI.Controllers
+namespace CountryQuiz.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     public class CountryController : ControllerBase
     {
-        private readonly AppDbContext _context;
-        public CountryController(AppDbContext context)
+        private readonly ICountryService _countryService;
+        public CountryController(ICountryService countryService)
         {
-            _context = context;
+            _countryService = countryService;
         }
         
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll(CancellationToken ct)
         {
-            var countries = _context.Countries.ToList();
+            var countries = await _countryService.GetAllAsync(ct);
+            if(countries.Count == 0) 
+                return NotFound();  
             return Ok(countries);
         }
         
         [HttpGet("{id}")]
-        public IActionResult GetId(int id)
+        public async Task<IActionResult> GetById(int id, CancellationToken ct)
         {
-            var country = _context.Countries.Find(id);
+            var country = await _countryService.GetByIdAsync(id, ct);
             if (country == null)
                 return NotFound(new { message = $"Country with ID {id} not found" });
             return Ok(country);
         }
         
         [HttpGet("search")]
-        public IActionResult GetBy([FromQuery]string name)
+        public async Task<IActionResult> GetByName([FromQuery]string name, CancellationToken ct)
         {
-            var country = _context.Countries.FirstOrDefault(q => q.Name == name); 
+            var country = await _countryService.GetByNameAsync(name, ct);
             if (country == null)
                 return NotFound(new { message = $"Country with Name {name} not found" });
             return Ok(country);
         }
         
-        [HttpPost]
-        public IActionResult Post(Country country) 
-        {
-            _context.Countries.Add(country);
-            _context.SaveChanges();
-            return Ok(country);
-        }
-        
-        [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] Country updatedCountry)
-        {
-            var existingCountry = _context.Countries.Find(id);
-            if (existingCountry == null)
-                return NotFound(new { message = $"Country with ID {id} not found" });
-
-            _context.Entry(existingCountry).CurrentValues.SetValues(updatedCountry);
-            existingCountry.DateUpdate = DateTime.UtcNow;
-
-            _context.SaveChanges();
-
-            return Ok(new { message = "Country updated successfully", data = existingCountry });
-        }
 
     }
 }

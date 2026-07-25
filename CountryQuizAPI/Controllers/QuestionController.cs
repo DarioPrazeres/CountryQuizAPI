@@ -1,76 +1,43 @@
-﻿using CountryQuizAPI.Data;
-using CountryQuizAPI.Models;
+﻿using CountryQuiz.Application.DTO;
+using CountryQuiz.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
-namespace CountryQuizAPI.Controllers
+namespace CountryQuiz.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     public class QuestionController : ControllerBase
     {
-        private readonly AppDbContext _context;
-        public QuestionController(AppDbContext context)
+        private readonly IQuestionService _questionService;
+        public QuestionController(IQuestionService questionService)
         {
-            _context = context;
+            _questionService = questionService;
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetId(int id)
+        public async Task<IActionResult> GetById(int id, CancellationToken ct)
         {
-            var question = _context.Questions
-                .Include(q => q.Country)
-                .Include(q => q.Category)
-                .FirstOrDefault(q => q.Id == id);
+            var  question = await _questionService.GetQuestionByIdAsync(id, ct);
             if (question == null)
                 return NotFound(new { message = $"Question with ID {id} not found" });
             return Ok(question);
         }
         
         [HttpGet("random")]
-        public IActionResult GetBy([FromQuery] string? category = null, [FromQuery] int count = 5)
+        public async Task<IActionResult> GetQuestionBy([FromQuery] int SessionId, string? category = null, CancellationToken ct=default)
         {
-            //colocar a verificacao de não duplicar 
-            var query = _context.Questions
-            .Include(q => q.Country)
-            .Include(q => q.Category)
-            .AsQueryable();
+            Guid UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
 
             if (!string.IsNullOrEmpty(category))
-                query = query.Where(q => q.Category.Name == category);
+                return BadRequest("Category is Empty");
+            var randomQuestions = await _questionService.GetQuestionByCategoryRadomAsync(category, SessionId, UserId, ct);
 
-            var randomQuestions = query
-                .OrderBy(q => Guid.NewGuid())
-                .Take(count)
-                .ToList();
-
-            if (!randomQuestions.Any())
+            if (randomQuestions.Count() == 0)
                 return NotFound(new { message = "No questions found for the given criteria" });
 
             return Ok(randomQuestions);
-        }
-        
-        [HttpPost]
-        public IActionResult Create(Question question)
-        {
-            _context.Questions.Add(question);
-            _context.SaveChanges();
-            return Ok();
-        }   
-        
-        [HttpPut("{id}")]
-        public IActionResult Update(int id, [FromBody] Question updatedQuestion)
-        {
-            var existingQuestion = _context.Questions.Find(id);
-            if (existingQuestion == null)
-                return NotFound(new { message = $"Question with ID {id} not found" });
-
-            _context.Entry(existingQuestion).CurrentValues.SetValues(updatedQuestion);
-            existingQuestion.DateUpdate = DateTime.UtcNow;
-
-            _context.SaveChanges();
-
-            return Ok(new { message = "Question updated successfully", data = existingQuestion });
         }
     }
 }

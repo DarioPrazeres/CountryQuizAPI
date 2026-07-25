@@ -1,57 +1,48 @@
-﻿using CountryQuizAPI.Data;
-using CountryQuizAPI.Models;
+﻿using CountryQuiz.Application.DTO;
+using CountryQuiz.Application.Interfaces;
+using CountryQuiz.Domain.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace CountryQuizAPI.Controllers
+namespace CountryQuiz.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     public class GameSessionAnswerController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IGameSessionAnswerService _gameSessionService;
         
-        public GameSessionAnswerController(AppDbContext context)
+        public GameSessionAnswerController(IGameSessionAnswerService gameSessionService)
         {
-            _context = context;
+            _gameSessionService = gameSessionService;
         }
-        
-        //public IActionResult Index()
-        //{
-        //    return Ok();
-        //}
 
         [HttpPost("{idSession}/answers")]
-        public  IActionResult VerifyAnswer(int idSession, [FromBody] GameAnswer answers)
+        public async Task<IActionResult> VerifyAnswer(int idSession, [FromBody] GameAnswerDto answer, CancellationToken ct)
         {
-            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var question = _context.Questions.Find(answers.QuestionId);
-            var player = _context.Players.Find(userId);
-            var session = _context.GameSessions.FirstOrDefault(x => x.Id ==answers.GameSessionId && x.IsActive == true);
-            if (session == null) return NotFound(new { message = "Session not found" });
+            var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-            if (question.CorrectAnswer == answers.SelectedAnswer)
+            try
             {
-                answers.IsCorrect = true;
-                session.Score++;
-                session.CorrectAnswers++;
+                var result = await _gameSessionService.RegisterGameAnswer(userId, idSession, answer, ct);
+                return Ok(result);
             }
-            else
+            catch (GameSessionNotFoundException)
             {
-                player.Lives--;
-                session.CorrectAnswers++;
-                answers.IsCorrect = false;
-            }                 
-
-            _context.GameAnswers.Add(answers);
-            _context.SaveChanges();
-            return Ok(new {
-                correct= answers.IsCorrect,
-                remainingLives= player.Lives,
-                nextLifeRechargeIn= player.LastLifeUpdate,
-                currentSessionScore= session.Score,
-                level = player.Level
-            });
+                return NotFound(new { message = "Session not found" });
+            }
+            catch (PlayerNotFoundException)
+            {
+                return Unauthorized();
+            }
+            catch (QuestionNotFoundException)
+            {
+                return NotFound(new { message = "Question not found" });
+            }
+            catch (GameSessionIsActiveException)
+            {
+                return BadRequest(new { message = "This session has already ended" });
+            }
         }
     }
 }

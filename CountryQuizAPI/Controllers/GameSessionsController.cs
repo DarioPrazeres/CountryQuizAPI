@@ -1,93 +1,71 @@
-﻿using CountryQuizAPI.Data;
-using CountryQuizAPI.Models;
+﻿using CountryQuiz.Application.DTO;
+using CountryQuiz.Application.Interfaces;
+using CountryQuiz.Domain.Entities;
+using CountryQuiz.Domain.Exceptions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace CountryQuizAPI.Controllers
+namespace CountryQuiz.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     [Authorize]
     public class GameSessionsController : ControllerBase
     {
-        private readonly AppDbContext _context;
-        public GameSessionsController(AppDbContext context)
+        private readonly IGameSessionsService _gameSessions;
+        public GameSessionsController(IGameSessionsService gameSessions)
         {
-            _context = context;
+            _gameSessions = gameSessions;
         }
         
         [HttpPost("start")]
-        public IActionResult StartGameSession()
+        public async Task<IActionResult> StartGameSession(CancellationToken ct)
         {
             Guid UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var player = _context.Players.Find(UserId);
-            if (player == null) return Unauthorized();
-            if (player.Lives <= 0) return BadRequest(new { message = "You have no lives left. Wait for recharge!" });
-            //player.Lives = -1;
-
-            var session = new GameSession
+            try
             {
-                PlayerId = player.Id,
-                StartedAt = DateTime.UtcNow,
-                TotalQuestions = 5,
-            };
-
-            _context.GameSessions.Add(session);
-            _context.SaveChanges();
-
-            return Ok(new
+                var session = await _gameSessions.StartGameSessionAsync(UserId, ct);
+                return Ok(session);
+            }
+            catch (SemVidasDisponiveisException)
             {
-                sessionId = session.Id,
-                UserId = player.Id,
-                remainingLives = player.Lives,
-                questionsCount = session.TotalQuestions,
-                startedAt = session.StartedAt
-
-            });
+                return BadRequest(new { message = "You have no lives left. wait for recharge!" });
+            }
+            catch (PlayerNotFoundException)
+            {
+                return Unauthorized();
+            }
         }
 
         [HttpGet("{id}")]
-        public IActionResult GetGameSessions(int id)
+        public async Task<IActionResult> GetGameSessions(int id)
         {
             Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var session = _context.GameSessions.FirstOrDefault(s => s.Id == id && s.PlayerId == userId);
-            if (session == null) return NotFound(new { message = "Session not found" });
-            return Ok(session);
-        }
-
-        [HttpPut("{id}/update")]
-        public IActionResult Update(int id, [FromBody] GameSession session)
-        {
-            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var existingSession = _context.GameSessions.FirstOrDefault(s => s.Id == id && s.PlayerId == userId);
-
-            existingSession.DateUpdate = DateTime.UtcNow;
-            _context.SaveChanges();
-
-            return Ok();
+            try
+            {
+                var session = await _gameSessions.GetGameSessionsAsync(id, userId);
+                return Ok(session);
+            }
+            catch (GameSessionNotFoundException)
+            {
+                return NotFound(new { message = "Session not found" });
+            }
         }
 
         [HttpGet("{id}/end")]
-        public IActionResult StopGame(int id)
+        public async Task<IActionResult> StopGame(int id, CancellationToken ct)
         {
-            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var session = _context.GameSessions.FirstOrDefault(s => s.Id == id && s.PlayerId == userId);
-            if (session == null) return NotFound(new { message = "Session Not Found" });
-            if (session.FinishedAt == null) return NotFound(new { message = "Session Already Ended" });
-
-            session.FinishedAt = DateTime.Now;
-            session.Score = (session.CorrectAnswers * 10) - (session.WrongAnswers * 2);
-            _context.SaveChanges();
-
-            return Ok(new
+            Guid UserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            try
             {
-                message = "Session ended",
-                sessionId = session.Id,
-                totalScore = session.Score,
-                correct = session.CorrectAnswers,
-                wrong = session.WrongAnswers
-            });
+                var session = await _gameSessions.StopGameAsync(id, UserId, ct);
+                return Ok(session);
+            }
+            catch (PlayerNotFoundException)
+            {
+                return Unauthorized();
+            }
         }
     }
 }

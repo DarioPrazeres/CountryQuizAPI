@@ -21,9 +21,4 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\CountryQuizAPI\CountryQuizAPI.csproj" />
-  </ItemGroup>
-
 </Project>

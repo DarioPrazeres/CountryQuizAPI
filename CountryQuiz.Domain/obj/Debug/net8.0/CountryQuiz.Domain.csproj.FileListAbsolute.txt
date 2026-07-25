@@ -1,0 +1,12 @@
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\bin\Debug\net8.0\CountryQuiz.Domain.deps.json
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\bin\Debug\net8.0\CountryQuiz.Domain.dll
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\bin\Debug\net8.0\CountryQuiz.Domain.pdb
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\obj\Debug\net8.0\CountryQuiz.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\obj\Debug\net8.0\CountryQuiz.Domain.AssemblyInfoInputs.cache
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\obj\Debug\net8.0\CountryQuiz.Domain.AssemblyInfo.cs
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\obj\Debug\net8.0\CountryQuiz.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\obj\Debug\net8.0\CountryQuiz.Domain.sourcelink.json
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\obj\Debug\net8.0\CountryQuiz.Domain.dll
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\obj\Debug\net8.0\refint\CountryQuiz.Domain.dll
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\obj\Debug\net8.0\CountryQuiz.Domain.pdb
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Domain\obj\Debug\net8.0\ref\CountryQuiz.Domain.dll

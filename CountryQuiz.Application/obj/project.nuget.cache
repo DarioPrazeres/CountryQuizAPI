@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "hkJWFYQvWab/vebWY2YAqCjTS7+SCHgHIddhO8/d0pDUjngHYGWa2uIbStOh2oSuKzn3HV4JTx2POnfx2DIL2Q==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Dário Prazeres\\Documents\\GitHub\\CountryQuizAPI\\CountryQuiz.Application\\CountryQuiz.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Dário Prazeres\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512",
+    "C:\\Users\\Dário Prazeres\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.10\\microsoft.extensions.dependencyinjection.abstractions.10.0.10.nupkg.sha512",
+    "C:\\Users\\Dário Prazeres\\.nuget\\packages\\microsoft.extensions.options\\10.0.10\\microsoft.extensions.options.10.0.10.nupkg.sha512",
+    "C:\\Users\\Dário Prazeres\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.10\\microsoft.extensions.primitives.10.0.10.nupkg.sha512"
+  ],
+  "logs": []
+}

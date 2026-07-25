@@ -1,0 +1,16 @@
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\bin\Debug\net8.0\CountryQuiz.Application.deps.json
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\bin\Debug\net8.0\CountryQuiz.Application.dll
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\bin\Debug\net8.0\CountryQuiz.Application.pdb
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\bin\Debug\net8.0\CountryQuiz.Domain.dll
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\bin\Debug\net8.0\CountryQuiz.Domain.pdb
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\CountryQuiz.Application.csproj.AssemblyReference.cache
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\CountryQuiz.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\CountryQuiz.Application.AssemblyInfoInputs.cache
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\CountryQuiz.Application.AssemblyInfo.cs
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\CountryQuiz.Application.csproj.CoreCompileInputs.cache
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\CountryQuiz.Application.sourcelink.json
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\CountryQuiz.Application.csproj.CopyComplete
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\CountryQuiz.Application.dll
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\refint\CountryQuiz.Application.dll
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\CountryQuiz.Application.pdb
+C:\Users\Dário Prazeres\Documents\GitHub\CountryQuizAPI\CountryQuiz.Application\obj\Debug\net8.0\ref\CountryQuiz.Application.dll
